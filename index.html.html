@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programas Socioassistenciais do DF — SEDES-DF 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3ED;
+    --warm-white: #FDFAF6;
+    --ink: #1A1612;
+    --muted: #6B6259;
+    --accent-coral: #D4614A;
+    --accent-gold: #C9933A;
+    --accent-green: #4A7C59;
+    --accent-blue: #3A5F8A;
+    --accent-purple: #6B4E8A;
+    --card-bg: #FFFFFF;
+    --border: #E2DBD2;
+    --tag-bg: #EDE8E0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Sora', sans-serif;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.02) 40px,
+      rgba(255,255,255,0.02) 80px
+    );
+  }
+  .header-tag {
+    display: inline-block;
+    background: var(--accent-coral);
+    color: white;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  header p {
+    color: rgba(247,243,237,0.65);
+    font-size: 0.9rem;
+    font-weight: 300;
+  }
+
+  /* NAV TABS */
+  .nav-wrap {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-wrap::-webkit-scrollbar { display: none; }
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    min-width: max-content;
+    margin: 0 auto;
+    max-width: 960px;
+  }
+  .nav-tab {
+    padding: 0.85rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: 'Sora', sans-serif;
+  }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent-coral);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* PROGRAM CARD */
+  .program-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .program-header {
+    padding: 1.4rem 1.8rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .prog-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: white;
+  }
+  .program-title-wrap h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin-bottom: 0.4rem;
+  }
+  .lei-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .lei-tag {
+    background: var(--tag-bg);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  .program-body { padding: 1.5rem 1.8rem; }
+
+  /* ACCORDION */
+  .accordion-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.6rem;
+    overflow: hidden;
+  }
+  .accordion-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+    gap: 0.5rem;
+    transition: background 0.15s;
+  }
+  .accordion-btn:hover { background: var(--cream); }
+  .acc-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: transform 0.25s;
+  }
+  .accordion-btn.open .acc-icon { transform: rotate(45deg); }
+  .accordion-content {
+    display: none;
+    padding: 0 1rem 1rem;
+    font-size: 0.85rem;
+    color: #3a3530;
+    line-height: 1.7;
+    border-top: 1px solid var(--border);
+  }
+  .accordion-content.open { display: block; }
+  .accordion-content ul { padding-left: 1.2rem; margin-top: 0.5rem; }
+  .accordion-content ul li { margin-bottom: 0.4rem; }
+  .accordion-content strong { color: var(--ink); }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+  .box-coral { background: #FDF0ED; border-left: 4px solid var(--accent-coral); }
+  .box-gold { background: #FDF6EC; border-left: 4px solid var(--accent-gold); }
+  .box-green { background: #EDF5F0; border-left: 4px solid var(--accent-green); }
+  .box-blue { background: #EDF2F8; border-left: 4px solid var(--accent-blue); }
+  .box-purple { background: #F3EFF8; border-left: 4px solid var(--accent-purple); }
+
+  /* QUIZ */
+  .quiz-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.3s ease both;
+  }
+  .quiz-question {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.5rem; }
+  .quiz-opt {
+    padding: 0.7rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    background: transparent;
+    text-align: left;
+    font-family: 'Sora', sans-serif;
+    color: var(--ink);
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover { border-color: var(--accent-coral); background: #FDF0ED; }
+  .quiz-opt.correct { background: #EDF5F0; border-color: var(--accent-green); color: var(--accent-green); }
+  .quiz-opt.wrong { background: #FDF0ED; border-color: var(--accent-coral); color: var(--accent-coral); }
+  .quiz-feedback {
+    margin-top: 0.8rem;
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    display: none;
+  }
+  .quiz-score-bar {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid var(--border);
+  }
+  .score-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .score-label { font-size: 0.8rem; color: var(--muted); }
+  .reset-btn {
+    margin-left: auto;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .reset-btn:hover { opacity: 0.8; }
+
+  /* COMPARATIVO */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+  }
+  .compare-table th {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.7rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+  .compare-table td {
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .compare-table tr:nth-child(even) td { background: var(--cream); }
+  .compare-table tr:hover td { background: #EDE8E0; }
+
+  /* PEGADINHA */
+  .pegadinha-card {
+    background: #FDF0ED;
+    border: 1.5px dashed var(--accent-coral);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+    font-size: 0.84rem;
+  }
+  .peg-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--accent-coral);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  /* OVERVIEW PAGE */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .ov-card {
+    border-radius: 10px;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .ov-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+  .ov-num-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .ov-card h3 { font-size: 0.88rem; font-weight: 700; margin-bottom: 0.3rem; line-height: 1.35; }
+  .ov-card p { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+
+  /* CHIPS */
+  .chip {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-right: 0.3rem;
+    margin-bottom: 0.3rem;
+  }
+
+  @media (max-width: 600px) {
+    .program-header { flex-direction: column; gap: 0.6rem; }
+    .program-body { padding: 1rem; }
+    header { padding: 2rem 1rem 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">SEDES-DF 2026 · Edital</div>
+  <h1>Programas, Benefícios e Instrumentos<br>Socioassistenciais do DF</h1>
+  <p>Material de estudo · Assistência Social · 5 pontos do edital</p>
+</header>
+
+<div class="nav-wrap">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('visao-geral')">Visão Geral</button>
+    <button class="nav-tab" onclick="showSection('prato-cheio')">1. Prato Cheio</button>
+    <button class="nav-tab" onclick="showSection('cartao-gas')">2. Cartão Gás</button>
+    <button class="nav-tab" onclick="showSection('df-social')">3. DF Social</button>
+    <button class="nav-tab" onclick="showSection('benef-eventuais')">4. Ben. Eventuais</button>
+    <button class="nav-tab" onclick="showSection('restaurante')">5. Restaurante</button>
+    <button class="nav-tab" onclick="showSection('comparativo')">Comparativo</button>
+    <button class="nav-tab" onclick="showSection('quiz')">Quiz</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ===== VISÃO GERAL ===== -->
+<div class="section active" id="visao-geral">
+  <div class="overview-grid">
+    <div class="ov-card" onclick="showSection('prato-cheio')">
+      <div class="ov-num-big" style="color:#D4614A">01</div>
+      <h3>Cartão Prato Cheio</h3>
+      <p>Provimento alimentar direto em caráter emergencial. Lei 7.009/2021.</p>
+      <div style="margin-top:0.8rem">
+        <span class="chip" style="background:#FDF0ED;color:#D4614A">Alimentação</span>
+        <span class="chip" style="background:#FDF0ED;color:#D4614A">Emergencial</span>
+      </div>
+    </div>
+    <div class="ov-card" onclick="showSection('cartao-gas')">
+      <div class="ov-num-big" style="color:#C9933A">02</div>
+      <h3>Cartão Gás</h3>
+      <p>Auxílio para aquisição de gás de cozinha a famílias vulneráveis. Lei 6.938/2021.</p>
+      <div style="margin-top:0.8rem">
+        <span class="chip" style="background:#FDF6EC;color:#C9933A">Energia</span>
+        <span class="chip" style="background:#FDF6EC;color:#C9933A">GLP</span>
+      </div>
+    </div>
+    <div class="ov-card" onclick="showSection('df-social')">
+      <div class="ov-num-big" style="color:#3A5F8A">03</div>
+      <h3>Plano DF Social</h3>
+      <p>Plano estruturado de proteção social com múltiplos benefícios integrados. Lei 7.008/2021.</p>
+      <div style="margin-top:0.8rem">
+        <span class="chip" style="background:#EDF2F8;color:#3A5F8A">Proteção Social</span>
+        <span class="chip" style="background:#EDF2F8;color:#3A5F8A">Integrado</span>
+      </div>
+    </div>
+    <div class="ov-card" onclick="showSection('benef-eventuais')">
+      <div class="ov-num-big" style="color:#4A7C59">04</div>
+      <h3>Benefícios Eventuais</h3>
+      <p>Provisão de necessidades humanas em situações de contingência. Lei 5.165/2013.</p>
+      <div style="margin-top:0.8rem">
+        <span class="chip" style="background:#EDF5F0;color:#4A7C59">Contingência</span>
+        <span class="chip" style="background:#EDF5F0;color:#4A7C59">CRAS</span>
+      </div>
+    </div>
+    <div class="ov-card" onclick="showSection('restaurante')">
+      <div class="ov-num-big" style="color:#6B4E8A">05</div>
+      <h3>Restaurante Comunitário</h3>
+      <p>SISAN — refeições subsidiadas à população vulnerável. Dec. 33.329/2011.</p>
+      <div style="margin-top:0.8rem">
+        <span class="chip" style="background:#F3EFF8;color:#6B4E8A">SAN</span>
+        <span class="chip" style="background:#F3EFF8;color:#6B4E8A">Equipamento</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="program-card">
+    <div class="program-header">
+      <div style="flex:1">
+        <h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;margin-bottom:0.5rem">Como estudar estes 5 pontos</h2>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.6">Todos são benefícios e programas do <strong>governo do Distrito Federal</strong> no âmbito da assistência social. O Cebraspe cobra: finalidade, público-alvo, valor, legislação e diferenças entre eles.</p>
+      </div>
+    </div>
+    <div class="program-body">
+      <div class="highlight-box box-coral" style="margin-bottom:0.8rem">
+        <strong>⚡ Foco na legislação:</strong> memorize o número da Lei + Decreto de cada programa. Bancas cobram a identificação do instrumento normativo correto.
+      </div>
+      <div class="highlight-box box-gold">
+        <strong>🔁 Diferenciação:</strong> Prato Cheio = alimentação emergencial; Cartão Gás = GLP; DF Social = programa guarda-chuva; Ben. Eventuais = situações de contingência; Restaurante = equipamento público de SAN.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 1. PRATO CHEIO ===== -->
+<div class="section" id="prato-cheio">
+  <div class="program-card">
+    <div class="program-header">
+      <div class="prog-num" style="background:#D4614A">01</div>
+      <div class="program-title-wrap">
+        <h2>Cartão Prato Cheio</h2>
+        <div class="lei-tags">
+          <span class="lei-tag">Lei 7.009/2021</span>
+          <span class="lei-tag">Dec. 42.873/2021</span>
+        </div>
+      </div>
+    </div>
+    <div class="program-body">
+      <div class="highlight-box box-coral" style="margin-bottom:1rem">
+        <strong>Definição:</strong> Programa de Provimento Alimentar Direto em Caráter <u>Emergencial</u>. Fornece crédito financeiro para aquisição de alimentos a famílias em situação de insegurança alimentar grave.
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          🎯 Finalidade e Natureza
+          <div class="acc-icon" style="background:#D4614A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li>Provimento alimentar <strong>direto</strong> — transferência de crédito para compra de alimentos</li>
+            <li>Caráter <strong>emergencial</strong> — atende situações de urgência alimentar</li>
+            <li>Instrumento de proteção social básica no âmbito da SEDES-DF</li>
+            <li>Integra a Política de Segurança Alimentar e Nutricional do DF</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          👥 Público-Alvo
+          <div class="acc-icon" style="background:#D4614A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li>Famílias em situação de <strong>insegurança alimentar e nutricional</strong></li>
+            <li>Renda familiar per capita <strong>igual ou inferior a ½ salário mínimo</strong></li>
+            <li>Inscritas no <strong>CadÚnico</strong> ou no sistema da SEDES-DF</li>
+            <li><strong>Prioridade (por lei):</strong> famílias monoparentais chefiadas por mulheres com crianças até 6 anos; famílias com pessoas com deficiência ou idosas; pessoas em situação de rua acompanhadas pela assistência social</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          💰 Valor e Formato do Benefício
+          <div class="acc-icon" style="background:#D4614A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li>Crédito mensal de <strong>R$ 250,00</strong> para aquisição de gêneros alimentícios</li>
+            <li>Concedido por meio de <strong>cartão eletrônico</strong> utilizável em estabelecimentos credenciados</li>
+            <li>Em casos excepcionais, pode ser concedida <strong>cesta básica in natura</strong> ou cesta verde, mediante avaliação de profissional de assistência social</li>
+            <li>Concessão depende de disponibilidade orçamentária específica</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          📋 Legislação — o que saber?
+          <div class="acc-icon" style="background:#D4614A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <p><strong>Lei Distrital nº 7.009/2021</strong> — institui o programa, define finalidade (provimento alimentar emergencial), público-alvo e forma de concessão (crédito).</p>
+          <p style="margin-top:0.5rem"><strong>Decreto nº 42.873/2021</strong> — regulamenta critérios de seleção, valor do crédito, forma de concessão e gestão.</p>
+          <p style="margin-top:0.5rem">O Art. 6º da Lei determina que o Poder Executivo promova <strong>ampla divulgação no Portal da Transparência</strong> dos critérios, lista de beneficiários e recursos investidos.</p>
+          <p style="margin-top:0.5rem">Ambos admitem <em>alterações posteriores</em> — atenção ao edital que menciona "e suas alterações".</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          🏛️ Gestão e Operacionalização
+          <div class="acc-icon" style="background:#D4614A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li>Coordenação, gestão e operacionalização pela <strong>SEDES-DF</strong> (art. 5º da Lei 7.009/2021)</li>
+            <li>SEDES autorizada a promover parcerias com outros órgãos e entidades da administração pública distrital</li>
+            <li>Critérios de concessão, valor e vigência definidos por <strong>ato do Poder Executivo</strong></li>
+            <li>Cadastramento e acompanhamento via unidades socioassistenciais (CRAS)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pegadinha-card" style="margin-top:1rem">
+        <div class="peg-label">⚠️ Ponto de atenção</div>
+        O <strong>Prato Cheio é emergencial</strong> (não permanente como o BPC) e o valor do crédito é <strong>R$ 250,00/mês</strong>. Não confundir com o Restaurante Comunitário (equipamento físico) nem com o Cartão Gás (foco em GLP, valor R$ 100,00 bimestral). O Prato Cheio é crédito para <em>gêneros alimentícios</em>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2. CARTÃO GÁS ===== -->
+<div class="section" id="cartao-gas">
+  <div class="program-card">
+    <div class="program-header">
+      <div class="prog-num" style="background:#C9933A">02</div>
+      <div class="program-title-wrap">
+        <h2>Programa Cartão Gás</h2>
+        <div class="lei-tags">
+          <span class="lei-tag">Lei 6.938/2021</span>
+          <span class="lei-tag">Dec. 42.376/2021</span>
+        </div>
+      </div>
+    </div>
+    <div class="program-body">
+      <div class="highlight-box box-gold" style="margin-bottom:1rem">
+        <strong>Definição:</strong> Programa de auxílio financeiro para aquisição de <u>gás liquefeito de petróleo — GLP 13kg</u> destinado a famílias com renda per capita de até ½ salário mínimo no DF. Originalmente emergencial (Covid-19), tornou-se <strong>política pública permanente</strong> desde a Lei 7.010/2021 e o Decreto 43.963/2022.
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          🎯 Finalidade e Histórico
+          <div class="acc-icon" style="background:#C9933A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li>Garantir acesso ao <strong>GLP 13 kg</strong> (botijão de gás doméstico) a famílias vulneráveis</li>
+            <li>Reduzir o impacto econômico do custo do gás no orçamento familiar</li>
+            <li>Criado originalmente como medida emergencial de enfrentamento à <strong>pandemia de Covid-19</strong></li>
+            <li>Convertido em <strong>política permanente</strong> pela Lei 7.010/2021 e oficializado como política de Estado pelo Decreto 43.963/2022</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          💰 Valor e Periodicidade
+          <div class="acc-icon" style="background:#C9933A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li>Auxílio financeiro de <strong>R$ 100,00</strong> por parcela</li>
+            <li>Concessão em <strong>parcelas bimestrais</strong> sucessivas</li>
+            <li>Operado pelo <strong>BRB — Banco de Brasília</strong> como agente financeiro (art. 9º da Lei 6.938/2021)</li>
+            <li>Concessão automática para quem atende os critérios e está inscrito no CadÚnico</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          👥 Público-Alvo e Critérios
+          <div class="acc-icon" style="background:#C9933A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li>Famílias com <strong>renda per capita de até ½ salário mínimo</strong></li>
+            <li>Inscritas no <strong>CadÚnico</strong> e residentes no DF</li>
+            <li>Concessão automática mediante cumprimento dos requisitos</li>
+            <li>O programa depende de disponibilidade orçamentária específica</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          📋 Legislação — atenção à evolução normativa
+          <div class="acc-icon" style="background:#C9933A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <p><strong>Lei Distrital nº 6.938/2021</strong> — institui o Programa Cartão Gás (inicialmente emergencial).</p>
+          <p style="margin-top:0.5rem"><strong>Lei 7.010/2021</strong> — altera a Lei 6.938/2021, retirando o caráter emergencial e tornando o programa permanente (despesa continuada).</p>
+          <p style="margin-top:0.5rem"><strong>Decreto nº 42.376/2021</strong> — regulamenta a operacionalização; atualizado pelo Decreto 43.963/2022.</p>
+          <p style="margin-top:0.5rem"><em>O edital menciona "e suas alterações" — essas alterações são justamente a Lei 7.010/2021 e o Decreto 43.963/2022.</em></p>
+          <p style="margin-top:0.5rem"><em>Atenção:</em> A Lei do Cartão Gás (6.938) é <strong>anterior</strong> ao Prato Cheio (7.009) e ao DF Social (7.008) — todas de 2021 mas com numerações diferentes.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          💡 Diferença: Cartão Gás DF vs Auxílio Gás Federal
+          <div class="acc-icon" style="background:#C9933A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <p><strong>Cartão Gás DF:</strong> benefício <em>distrital</em>, gerido pela SEDES-DF, operado pelo BRB, criado pela Lei 6.938/2021. Valor: R$ 100,00 bimestral.</p>
+          <p style="margin-top:0.4rem"><strong>Auxílio Gás Federal:</strong> benefício <em>federal</em>, gerido pelo MDS. São programas distintos — o art. 11 da redação original vedava o recebimento cumulativo, mas esse artigo foi revogado pela Lei 7.010/2021.</p>
+        </div>
+      </div>
+
+      <div class="pegadinha-card" style="margin-top:1rem">
+        <div class="peg-label">⚠️ Ponto de atenção</div>
+        O Cartão Gás <strong>não é mais emergencial</strong> — tornou-se política permanente desde 2021/2022. Valor: <strong>R$ 100,00 bimestrais</strong>; operado pelo <strong>BRB</strong>. Não confundir com o Prato Cheio (R$ 250/mês, alimentação emergencial). Ambos exigem renda per capita de até ½ salário mínimo.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 3. DF SOCIAL ===== -->
+<div class="section" id="df-social">
+  <div class="program-card">
+    <div class="program-header">
+      <div class="prog-num" style="background:#3A5F8A">03</div>
+      <div class="program-title-wrap">
+        <h2>Plano DF Social</h2>
+        <div class="lei-tags">
+          <span class="lei-tag">Lei 7.008/2021</span>
+          <span class="lei-tag">Dec. 42.872/2021</span>
+          <span class="lei-tag">Portaria 42/2023</span>
+        </div>
+      </div>
+    </div>
+    <div class="program-body">
+      <div class="highlight-box box-blue" style="margin-bottom:1rem">
+        <strong>Definição:</strong> Plano estruturado de <u>proteção e desenvolvimento social</u> do DF que integra múltiplos benefícios e ações voltadas ao enfrentamento da pobreza e vulnerabilidade social. É o programa mais abrangente entre os 5 do edital.
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          🎯 Os 6 Programas que compõem o Plano
+          <div class="acc-icon" style="background:#3A5F8A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <p>O Decreto 42.872/2021 define que o Plano DF Social é composto por <strong>6 programas</strong>:</p>
+          <ul style="margin-top:0.5rem">
+            <li><strong>I — Programa DF Social:</strong> transferência de renda para famílias com renda per capita até ½ SM</li>
+            <li><strong>II — Programa DF Brincar:</strong> ações voltadas à infância</li>
+            <li><strong>III — Programa Incentiva DF:</strong> destinado a jovens de 15 a 18 anos incompletos</li>
+            <li><strong>IV — Programa Agentes da Cidadania:</strong> foco em mulheres em extrema vulnerabilidade (regulamentado pela Portaria 42/2023)</li>
+            <li><strong>V — Programa Agentes de Cidadania Ambiental</strong></li>
+            <li><strong>VI — Programa DF Alfabetização</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          👥 Público-Alvo
+          <div class="acc-icon" style="background:#3A5F8A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li>Famílias de <strong>baixa renda</strong> residentes no DF (renda per capita inferior a ½ salário mínimo)</li>
+            <li>Inscritas no <strong>CadÚnico</strong></li>
+            <li>Cada subprograma tem seu público específico (crianças, jovens, mulheres, etc.)</li>
+            <li>O Programa Agentes da Cidadania (Portaria 42/2023) tem foco em <strong>mulheres em situação de pobreza e extrema pobreza</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          📋 Legislação — 3 instrumentos normativos
+          <div class="acc-icon" style="background:#3A5F8A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <p><strong>Lei Distrital nº 7.008/2021</strong> — institui o Plano DF Social, define princípios, objetivos e os programas integrantes.</p>
+          <p style="margin-top:0.5rem"><strong>Decreto nº 42.872/2021</strong> — regulamenta o Plano, lista os 6 programas integrantes e define competências dos órgãos.</p>
+          <p style="margin-top:0.5rem"><strong>Portaria nº 42/2023</strong> — regulamenta especificamente o <strong>Programa Agentes da Cidadania</strong>, destinado a mulheres em situação de extrema vulnerabilidade, para fortalecer o trabalho social com indivíduos e famílias no território. <em>É a única Portaria entre os 5 itens do edital — ponto de diferenciação!</em></p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          🏛️ Gestão e Articulação
+          <div class="acc-icon" style="background:#3A5F8A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li>Coordenado pela <strong>SEDES-DF</strong></li>
+            <li>Envolve articulação intersetorial (saúde, educação, habitação)</li>
+            <li>Operacionalizado via CRAS e CREAS</li>
+            <li>Monitoramento por indicadores de resultado e impacto social</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pegadinha-card" style="margin-top:1rem">
+        <div class="peg-label">⚠️ Ponto de atenção</div>
+        O DF Social é o único com <strong>3 instrumentos normativos</strong> (Lei + Decreto + Portaria) e o único composto por <strong>6 subprogramas</strong>. A <strong>Portaria 42/2023</strong> não é genérica — ela regulamenta especificamente o <em>Programa Agentes da Cidadania</em>, com foco em <strong>mulheres em extrema vulnerabilidade</strong>. Se a questão citar "Portaria", é o DF Social.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 4. BENEFÍCIOS EVENTUAIS ===== -->
+<div class="section" id="benef-eventuais">
+  <div class="program-card">
+    <div class="program-header">
+      <div class="prog-num" style="background:#4A7C59">04</div>
+      <div class="program-title-wrap">
+        <h2>Benefícios Eventuais</h2>
+        <div class="lei-tags">
+          <span class="lei-tag">Lei 5.165/2013</span>
+          <span class="lei-tag">Dec. 35.191/2014</span>
+        </div>
+      </div>
+    </div>
+    <div class="program-body">
+      <div class="highlight-box box-green" style="margin-bottom:1rem">
+        <strong>Definição:</strong> Provisão suplementar e provisória de assistência social, prestada aos cidadãos e às famílias em virtude de <u>nascimento, morte, situações de vulnerabilidade temporária e calamidade pública</u>.
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          🎯 As 4 Modalidades de Benefícios Eventuais (Lei 5.165/2013, art. 5º)
+          <div class="acc-icon" style="background:#4A7C59;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <p>A Lei 5.165/2013 nomeia exatamente as 4 modalidades:</p>
+          <ul style="margin-top:0.5rem">
+            <li><strong>I — Auxílio-natalidade:</strong> concedido em pecúnia ou bens de consumo para auxiliar nas despesas do nascimento de criança em situação de vulnerabilidade social</li>
+            <li><strong>II — Auxílio por morte (auxílio-funeral):</strong> para despesas decorrentes de falecimento de membro da família em vulnerabilidade</li>
+            <li><strong>III — Auxílio em situações de vulnerabilidade temporária:</strong> pode ser concedido em até <strong>6 parcelas por ano</strong>, não necessariamente consecutivas</li>
+            <li><strong>IV — Auxílio em situações de desastre e calamidade pública</strong></li>
+          </ul>
+          <p style="margin-top:0.6rem"><strong>Formas de concessão:</strong> em <em>pecúnia, bens de consumo ou passagens intraurbana e interestadual</em>, isolada ou cumulativamente (Decreto 35.191/2014, art. 3º, §único).</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          📐 Base Federal vs DF
+          <div class="acc-icon" style="background:#4A7C59;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <p><strong>Base federal (LOAS):</strong> Art. 22 da Lei 8.742/1993 — prevê os benefícios eventuais como direito da assistência social. A própria Lei 5.165/2013 faz remissão expressa à LOAS em seu art. 1º.</p>
+          <p style="margin-top:0.5rem"><strong>No DF:</strong> regulamentados especificamente pela <strong>Lei 5.165/2013</strong> e <strong>Decreto 35.191/2014</strong>.</p>
+          <p style="margin-top:0.5rem">O edital cobra a norma <em>distrital</em>, mas saber a origem federal (LOAS) contextualiza.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          👥 Acesso, Renda e Regras Importantes
+          <div class="acc-icon" style="background:#4A7C59;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li>Pessoas e famílias com <strong>renda igual ou menor que ½ salário mínimo</strong> por pessoa</li>
+            <li>Concedidos via unidades de assistência social: <strong>CRAS, CREAS, Centro Pop ou Unidade de Acolhimento</strong></li>
+            <li>Caráter <strong>suplementar e provisório</strong> — não substitui os serviços socioassistenciais</li>
+            <li><strong>Vedado</strong> conceder a mais de um membro da mesma família pelo mesmo advento</li>
+            <li><strong>Excluído</strong> quem prestar declaração falsa ou usar meios ilícitos</li>
+            <li>Concessão pode ser <strong>suspensa a qualquer tempo</strong> mediante justificativa do órgão responsável</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          📋 Legislação — anos mais antigos do grupo
+          <div class="acc-icon" style="background:#4A7C59;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <p><strong>Lei 5.165/2013</strong> — dispõe sobre os benefícios eventuais, define modalidades, forma de concessão e princípios.</p>
+          <p style="margin-top:0.5rem"><strong>Decreto 35.191/2014</strong> — regulamenta a Lei 5.165/2013, detalha operacionalização, tipos e princípios de concessão. O Decreto acrescenta o princípio da <em>desvinculação de comprovações complexas e vexatórias</em>.</p>
+          <p style="margin-top:0.5rem"><em>Atenção:</em> São as normas mais antigas entre os 5 itens do edital (2013/2014 vs 2021 dos demais).</p>
+        </div>
+      </div>
+
+      <div class="pegadinha-card" style="margin-top:1rem">
+        <div class="peg-label">⚠️ Ponto de atenção</div>
+        Os Benefícios Eventuais têm a <strong>legislação mais antiga</strong> do grupo (2013/2014). Não confundir com o Prato Cheio (também emergencial) — a diferença é que os BE cobrem situações de <em>contingência específica</em> (nascimento, morte, calamidade), enquanto o Prato Cheio foca em <em>insegurança alimentar</em>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 5. RESTAURANTE COMUNITÁRIO ===== -->
+<div class="section" id="restaurante">
+  <div class="program-card">
+    <div class="program-header">
+      <div class="prog-num" style="background:#6B4E8A">05</div>
+      <div class="program-title-wrap">
+        <h2>SISAN / Restaurante Comunitário</h2>
+        <div class="lei-tags">
+          <span class="lei-tag">Dec. 33.329/2011 — Seção II</span>
+        </div>
+      </div>
+    </div>
+    <div class="program-body">
+      <div class="highlight-box box-purple" style="margin-bottom:1rem">
+        <strong>Definição:</strong> Equipamento público de <u>Segurança Alimentar e Nutricional (SAN)</u> vinculado ao SISAN, que oferece refeições saudáveis e de qualidade a preços acessíveis para a população em situação de vulnerabilidade social.
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          🏛️ O que é o SISAN?
+          <div class="acc-icon" style="background:#6B4E8A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <p>O <strong>SISAN</strong> — Sistema Nacional de Segurança Alimentar e Nutricional — é o sistema federal criado pela Lei 11.346/2006 (Lei Orgânica de SAN — LOSAN). Tem por objetivo assegurar o direito humano à alimentação adequada.</p>
+          <p style="margin-top:0.5rem">O DF aderiu ao SISAN e criou seus equipamentos de SAN, entre eles os Restaurantes Comunitários, regulamentados pela <strong>Seção II do Decreto 33.329/2011</strong>.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          🎯 Finalidade e Funcionamento
+          <div class="acc-icon" style="background:#6B4E8A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <ul>
+            <li>Oferecer refeições saudáveis e nutricionalmente adequadas a <strong>preços acessíveis</strong></li>
+            <li>Modalidade principal: <strong>almoço</strong> (11h às 14h); outras refeições possíveis conforme capacidade e orçamento</li>
+            <li><strong>Preço do almoço: R$ 1,00</strong> para a população em geral (conforme atualização do Decreto 44.335/2023)</li>
+            <li><strong>Gratuidade</strong> para pessoas em situação de rua (almoço e jantar sem custo)</li>
+            <li>Prioridade para famílias em situação de <strong>vulnerabilidade social</strong></li>
+            <li>Respeita características culturais e hábitos alimentares da região</li>
+            <li>O espaço pode ser utilizado para <strong>manifestações culturais locais</strong> em parceria com a Secretaria de Cultura (Dec. 44.335/2023)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          📋 Legislação — o único de 2011
+          <div class="acc-icon" style="background:#6B4E8A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <p><strong>Origem:</strong> Os Restaurantes Comunitários foram criados pela <strong>Lei nº 4.208/2008</strong> e regulamentados inicialmente pelo Decreto nº 29.975/2009.</p>
+          <p style="margin-top:0.5rem"><strong>Decreto nº 33.329/2011 — Seção II</strong> (citado no edital): regulamenta os Restaurantes Comunitários no contexto do SISAN. A Seção II é a parte específica sobre os restaurantes dentro do decreto que trata do Sistema de SAN no DF.</p>
+          <p style="margin-top:0.5rem"><em>Importante:</em> O edital cita especificamente a <strong>Seção II</strong> do decreto e suas alterações — entre elas o Decreto 44.335/2023, que atualizou o preço do almoço (R$ 1,00) e previu café da manhã e jantar.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          🍽️ Diferença: Restaurante vs Prato Cheio
+          <div class="acc-icon" style="background:#6B4E8A;color:white">+</div>
+        </button>
+        <div class="accordion-content">
+          <table style="width:100%;font-size:0.82rem;border-collapse:collapse;margin-top:0.3rem">
+            <tr style="background:var(--cream)">
+              <th style="padding:0.5rem;text-align:left;border-bottom:1px solid var(--border)">Aspecto</th>
+              <th style="padding:0.5rem;text-align:left;border-bottom:1px solid var(--border)">Restaurante Comunitário</th>
+              <th style="padding:0.5rem;text-align:left;border-bottom:1px solid var(--border)">Prato Cheio</th>
+            </tr>
+            <tr>
+              <td style="padding:0.5rem;border-bottom:1px solid var(--border)">Tipo</td>
+              <td style="padding:0.5rem;border-bottom:1px solid var(--border)">Equipamento público físico</td>
+              <td style="padding:0.5rem;border-bottom:1px solid var(--border)">Benefício (crédito financeiro)</td>
+            </tr>
+            <tr style="background:var(--cream)">
+              <td style="padding:0.5rem;border-bottom:1px solid var(--border)">Formato</td>
+              <td style="padding:0.5rem;border-bottom:1px solid var(--border)">Refeição subsidiada no local</td>
+              <td style="padding:0.5rem;border-bottom:1px solid var(--border)">Crédito para compra em estabelecimentos</td>
+            </tr>
+            <tr>
+              <td style="padding:0.5rem">Caráter</td>
+              <td style="padding:0.5rem">Permanente (equipamento)</td>
+              <td style="padding:0.5rem">Emergencial</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="pegadinha-card" style="margin-top:1rem">
+        <div class="peg-label">⚠️ Ponto de atenção</div>
+        O Restaurante Comunitário é o <strong>único equipamento público físico</strong> do grupo — todos os demais são benefícios em espécie ou crédito. É o mais antigo (2011) e o único sem Lei própria (somente Decreto). O edital cita especificamente a <strong>Seção II</strong> — não o decreto inteiro.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COMPARATIVO ===== -->
+<div class="section" id="comparativo">
+  <div class="program-card">
+    <div class="program-header">
+      <div style="flex:1">
+        <h2 style="font-family:'DM Serif Display',serif;font-size:1.2rem">Quadro Comparativo — Os 5 Programas</h2>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:0.3rem">Use para revisar diferenças e semelhanças que a banca pode explorar</p>
+      </div>
+    </div>
+    <div class="program-body">
+      <div style="overflow-x:auto">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Programa</th>
+              <th>Tipo</th>
+              <th>Foco</th>
+              <th>Valor / Periodicidade</th>
+              <th>Caráter</th>
+              <th>Lei</th>
+              <th>Decreto</th>
+              <th>Outros</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:#D4614A">Prato Cheio</strong></td>
+              <td>Benefício (crédito)</td>
+              <td>Alimentação</td>
+              <td><strong>R$ 250,00/mês</strong></td>
+              <td>Emergencial</td>
+              <td>7.009/2021</td>
+              <td>42.873/2021</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#C9933A">Cartão Gás</strong></td>
+              <td>Benefício (crédito)</td>
+              <td>GLP 13kg</td>
+              <td><strong>R$ 100,00 bimestral</strong></td>
+              <td><strong>Permanente</strong></td>
+              <td>6.938/2021</td>
+              <td>42.376/2021</td>
+              <td>BRB (agente financeiro)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#3A5F8A">DF Social</strong></td>
+              <td>Plano (6 programas)</td>
+              <td>Proteção social</td>
+              <td>Varia por subprograma</td>
+              <td>Estruturante</td>
+              <td>7.008/2021</td>
+              <td>42.872/2021</td>
+              <td>Portaria 42/2023</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#4A7C59">Ben. Eventuais</strong></td>
+              <td>Benefício</td>
+              <td>Contingências</td>
+              <td>Pecúnia, bens ou passagens</td>
+              <td>Provisório/eventual</td>
+              <td>5.165/2013</td>
+              <td>35.191/2014</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#6B4E8A">Restaurante Com.</strong></td>
+              <td>Equipamento público</td>
+              <td>SAN / alimentação</td>
+              <td><strong>R$ 1,00/refeição</strong> (gratuito p/ sit. de rua)</td>
+              <td>Permanente</td>
+              <td>Lei 4.208/2008 (criação)</td>
+              <td>33.329/2011 (Seção II)</td>
+              <td>SISAN</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:1.5rem">
+        <h3 style="font-size:0.9rem;font-weight:700;margin-bottom:0.8rem">Macetes para não errar</h3>
+        <div class="highlight-box box-coral">
+          <strong>📅 Ordem cronológica das leis:</strong> Restaurante (Lei 4.208/2008 / Dec. 2011) → Benefícios Eventuais (2013/2014) → Cartão Gás (2021, menor nº) → DF Social (2021, meio) → Prato Cheio (2021, maior nº)
+        </div>
+        <div class="highlight-box box-blue" style="margin-top:0.6rem">
+          <strong>🔑 Único com Portaria:</strong> DF Social (Portaria 42/2023) — regulamenta o Programa <em>Agentes da Cidadania</em>, com foco em mulheres em extrema vulnerabilidade.
+        </div>
+        <div class="highlight-box box-purple" style="margin-top:0.6rem">
+          <strong>🏛️ Único equipamento físico:</strong> Restaurante Comunitário — todos os outros são benefícios/créditos. Almoço a <strong>R$ 1,00</strong>; gratuito para pessoas em situação de rua.
+        </div>
+        <div class="highlight-box box-gold" style="margin-top:0.6rem">
+          <strong>💰 Valores dos benefícios em dinheiro:</strong> Prato Cheio = <strong>R$ 250/mês</strong> (alimentação, emergencial) · Cartão Gás = <strong>R$ 100 bimestral</strong> (GLP, permanente) · ambos exigem renda per capita ≤ ½ SM.
+        </div>
+        <div class="highlight-box box-green" style="margin-top:0.6rem">
+          <strong>⚡ Cartão Gás não é mais emergencial!</strong> Tornou-se política permanente pela Lei 7.010/2021. Operado pelo BRB. Não confundir com o caráter emergencial do Prato Cheio.
+        </div>
+        <div class="highlight-box box-coral" style="margin-top:0.6rem">
+          <strong>🔢 DF Social = 6 subprogramas:</strong> DF Social · DF Brincar · Incentiva DF · Agentes da Cidadania · Agentes de Cidadania Ambiental · DF Alfabetização.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div class="section" id="quiz">
+  <div class="quiz-score-bar">
+    <div>
+      <div class="score-num" id="quiz-score">0</div>
+      <div class="score-label">acertos de <span id="quiz-total">0</span> respondidas</div>
+    </div>
+    <button class="reset-btn" onclick="resetQuiz()">↺ Reiniciar</button>
+  </div>
+
+  <!-- Q1 -->
+  <div class="quiz-card" id="q1">
+    <div class="quiz-question">1. Qual programa do DF tem como base legal a Lei Distrital nº 7.009/2021 e destina-se ao provimento alimentar em caráter emergencial?</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer(this,'wrong','q1')">A) Plano DF Social</button>
+      <button class="quiz-opt" onclick="answer(this,'correct','q1')">B) Cartão Prato Cheio</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q1')">C) SISAN / Restaurante Comunitário</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q1')">D) Benefícios Eventuais</button>
+    </div>
+    <div class="quiz-feedback" id="fb-q1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-card" id="q2">
+    <div class="quiz-question">2. Qual é o valor e a periodicidade do benefício do Programa Cartão Gás do DF?</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer(this,'wrong','q2')">A) R$ 250,00 mensais</button>
+      <button class="quiz-opt" onclick="answer(this,'correct','q2')">B) R$ 100,00 bimestrais</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q2')">C) R$ 150,00 mensais</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q2')">D) R$ 100,00 mensais</button>
+    </div>
+    <div class="quiz-feedback" id="fb-q2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-card" id="q3">
+    <div class="quiz-question">3. A Portaria nº 42/2023, vinculada ao Plano DF Social, regulamenta especificamente qual programa e com foco em qual público?</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer(this,'wrong','q3')">A) Programa DF Brincar — crianças em situação de pobreza</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q3')">B) Programa Incentiva DF — jovens de 15 a 24 anos</button>
+      <button class="quiz-opt" onclick="answer(this,'correct','q3')">C) Programa Agentes da Cidadania — mulheres em situação de extrema vulnerabilidade</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q3')">D) Programa DF Social — famílias com renda inferior a ½ salário mínimo</button>
+    </div>
+    <div class="quiz-feedback" id="fb-q3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-card" id="q4">
+    <div class="quiz-question">4. Os Benefícios Eventuais da Política de Assistência Social do DF são concedidos em situações de:</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer(this,'wrong','q4')">A) Insegurança alimentar e falta de GLP</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q4')">B) Pobreza crônica e desemprego de longa duração</button>
+      <button class="quiz-opt" onclick="answer(this,'correct','q4')">C) Nascimento, morte, vulnerabilidade temporária e desastre/calamidade pública</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q4')">D) Exclusivamente em casos de calamidade pública decretada</button>
+    </div>
+    <div class="quiz-feedback" id="fb-q4"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-card" id="q5">
+    <div class="quiz-question">5. O Restaurante Comunitário do DF está inserido no contexto de qual sistema?</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer(this,'wrong','q5')">A) SUAS — Sistema Único de Assistência Social</button>
+      <button class="quiz-opt" onclick="answer(this,'correct','q5')">B) SISAN — Sistema Nacional de Segurança Alimentar e Nutricional</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q5')">C) SUS — Sistema Único de Saúde</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q5')">D) SINASE — Sistema Nacional Socioeducativo</button>
+    </div>
+    <div class="quiz-feedback" id="fb-q5"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="quiz-card" id="q6">
+    <div class="quiz-question">6. Qual é o valor do crédito mensal concedido pelo Cartão Prato Cheio e qual o critério de renda exigido?</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer(this,'wrong','q6')">A) R$ 150,00 — renda per capita até 1 salário mínimo</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q6')">B) R$ 300,00 — renda per capita até ¼ de salário mínimo</button>
+      <button class="quiz-opt" onclick="answer(this,'correct','q6')">C) R$ 250,00 — renda per capita igual ou inferior a ½ salário mínimo</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q6')">D) R$ 200,00 — sem critério de renda, apenas inscrição no CadÚnico</button>
+    </div>
+    <div class="quiz-feedback" id="fb-q6"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="quiz-card" id="q7">
+    <div class="quiz-question">7. Sobre o Programa Cartão Gás, é CORRETO afirmar que:</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer(this,'wrong','q7')">A) Mantém caráter emergencial desde sua criação em 2021</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q7')">B) É vedado o recebimento simultâneo com o Auxílio Gás federal</button>
+      <button class="quiz-opt" onclick="answer(this,'correct','q7')">C) Tornou-se política pública permanente pela Lei 7.010/2021, tendo o BRB como agente financeiro</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q7')">D) É gerido pela Caixa Econômica Federal como agente financeiro</button>
+    </div>
+    <div class="quiz-feedback" id="fb-q7"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="quiz-card" id="q8">
+    <div class="quiz-question">8. Quantos e quais são os programas que compõem o Plano DF Social, conforme o Decreto 42.872/2021?</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer(this,'wrong','q8')">A) 4 programas: DF Social, DF Brincar, Incentiva DF e DF Alfabetização</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q8')">B) 3 programas: DF Social, Agentes da Cidadania e DF Brincar</button>
+      <button class="quiz-opt" onclick="answer(this,'correct','q8')">C) 6 programas: DF Social, DF Brincar, Incentiva DF, Agentes da Cidadania, Agentes de Cidadania Ambiental e DF Alfabetização</button>
+      <button class="quiz-opt" onclick="answer(this,'wrong','q8')">D) 5 programas: DF Social, DF Brincar, Incentiva DF, Agentes da Cidadania e Prato Cheio</button>
+    </div>
+    <div class="quiz-feedback" id="fb-q8"></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+  // NAV
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const tabs = document.querySelectorAll('.nav-tab');
+    const map = {
+      'visao-geral':0,'prato-cheio':1,'cartao-gas':2,'df-social':3,
+      'benef-eventuais':4,'restaurante':5,'comparativo':6,'quiz':7
+    };
+    tabs[map[id]].classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  // ACCORDION
+  function toggleAcc(btn) {
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.contains('open');
+    // close all in same card
+    btn.closest('.program-body').querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+    btn.closest('.program-body').querySelectorAll('.accordion-btn').forEach(b => b.classList.remove('open'));
+    if (!isOpen) {
+      content.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+
+  // QUIZ
+  let score = 0;
+  let answered = {};
+
+  const feedback = {
+    'q1': { correct: '✅ Correto! A Lei 7.009/2021 institui o Cartão Prato Cheio, de provimento alimentar emergencial.', wrong: '❌ Incorreto. O Cartão Prato Cheio é criado pela Lei 7.009/2021, com foco em alimentação emergencial.' },
+    'q2': { correct: '✅ Correto! O Cartão Gás concede R$ 100,00 em parcelas bimestrais para aquisição do GLP 13kg.', wrong: '❌ Incorreto. O valor do Cartão Gás é R$ 100,00 por parcela, com periodicidade bimestral.' },
+    'q3': { correct: '✅ Correto! A Portaria 42/2023 regulamenta o Programa Agentes da Cidadania, com foco em mulheres em situação de extrema vulnerabilidade.', wrong: '❌ Incorreto. A Portaria 42/2023 regulamenta especificamente o Programa Agentes da Cidadania (mulheres em extrema vulnerabilidade), integrante do Plano DF Social.' },
+    'q4': { correct: '✅ Correto! As 4 modalidades da Lei 5.165/2013: auxílio-natalidade, auxílio por morte, vulnerabilidade temporária e desastre/calamidade pública.', wrong: '❌ Incorreto. Os 4 tipos são: nascimento, morte, vulnerabilidade temporária e desastre/calamidade pública (Lei 5.165/2013, art. 5º).' },
+    'q5': { correct: '✅ Correto! O Restaurante Comunitário integra o SISAN (Sistema Nacional de Segurança Alimentar e Nutricional), conforme o Decreto 33.329/2011.', wrong: '❌ Incorreto. O Restaurante Comunitário está inserido no SISAN, conforme o Decreto 33.329/2011.' },
+    'q6': { correct: '✅ Correto! O Prato Cheio concede R$ 250,00/mês e exige renda per capita igual ou inferior a ½ salário mínimo.', wrong: '❌ Incorreto. O crédito do Prato Cheio é de R$ 250,00 mensais para famílias com renda per capita de até ½ salário mínimo.' },
+    'q7': { correct: '✅ Correto! O Cartão Gás se tornou política permanente pela Lei 7.010/2021, e o BRB é o agente financeiro (art. 9º da Lei 6.938/2021).', wrong: '❌ Incorreto. O Cartão Gás perdeu o caráter emergencial com a Lei 7.010/2021 e tem o BRB como agente financeiro — não a Caixa.' },
+    'q8': { correct: '✅ Correto! O Decreto 42.872/2021 lista exatamente 6 programas integrantes do Plano DF Social.', wrong: '❌ Incorreto. São 6 programas: DF Social, DF Brincar, Incentiva DF, Agentes da Cidadania, Agentes de Cidadania Ambiental e DF Alfabetização.' },
+  };
+
+  function answer(btn, result, qId) {
+    if (answered[qId]) return;
+    answered[qId] = true;
+
+    const card = document.getElementById(qId);
+    card.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+    btn.classList.add(result);
+
+    const fb = document.getElementById('fb-' + qId);
+    fb.style.display = 'block';
+    fb.style.background = result === 'correct' ? '#EDF5F0' : '#FDF0ED';
+    fb.style.color = result === 'correct' ? 'var(--accent-green)' : 'var(--accent-coral)';
+    fb.style.borderRadius = '6px';
+    fb.style.padding = '0.6rem 0.8rem';
+    fb.textContent = feedback[qId][result];
+
+    if (result === 'correct') score++;
+    document.getElementById('quiz-score').textContent = score;
+    document.getElementById('quiz-total').textContent = Object.keys(answered).length;
+  }
+
+  function resetQuiz() {
+    score = 0;
+    answered = {};
+    document.getElementById('quiz-score').textContent = '0';
+    document.getElementById('quiz-total').textContent = '0';
+    document.querySelectorAll('.quiz-opt').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('correct','wrong');
+    });
+    document.querySelectorAll('.quiz-feedback').forEach(f => f.style.display = 'none');
+  }
+</script>
+</body>
+</html>
